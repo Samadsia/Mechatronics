@@ -1,10 +1,10 @@
-# Mechatronic Systems Modelling & Bond Graph Simulation
+# Mechatronic systems modelling & Bond Graph simulation
 
 A structured repository of analytical derivations, bond graph models, and **20-sim** simulations covering single-domain and multi-domain mechatronic systems.
 
 ---
 
-## Repository Structure
+## Repository structure
 
 ```text
 mechatronic-bond-graph-modeling/
