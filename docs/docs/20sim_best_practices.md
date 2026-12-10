@@ -37,7 +37,7 @@ Before committing an `.emx` model to the repository:
 | System type | Recommended solver | Why |
 | :--- | :--- | :--- |
 | **Smooth, non-stiff systems** | `Runge-Kutta 4` (fixed step) or `Dormand-Prince` | Fast, accurate energy conservation for standard mechanical/electrical models. |
-| **Stiff systems (parasitic $C$/$I$)** | `Backward Differentiation Formula (BDF)` or `Radau IIA` | Remains stable when high-stiffness parasitic elements create fast eigenvalues. |
+| **Stiff systems (parasitic C/I)** | `Backward Differentiation Formula (BDF)` or `Radau IIA` | Remains stable when high-stiffness parasitic elements create fast eigenvalues. |
 | **Algebraic loops / DAEs** | `BDF` or `MeBDFi` | Handles Differential-Algebraic Equations (DAEs) arising from kinematic constraints. |
 
 ---
