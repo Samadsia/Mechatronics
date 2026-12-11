@@ -45,5 +45,66 @@ Analytical derivation and **20-sim** equation-based simulation of a 3-degree-of-
 * **Energy Conservation:** Total mechanical energy remains constant at $E_{\text{total}} = T + V = \frac{1}{2}(30)(0.2)^2 = 0.6\text{ J}$ throughout the $10\text{ s}$ run, confirming zero numerical drift.
 * **Modal Coupling:** Because $m_1$ and $m_3$ have identical masses and ground stiffnesses with strong coupling ($k_5 = 70\text{ N/m}$), $x_1$ and $x_3$ oscillate nearly in phase while exchanging energy with $m_2$ via beating.
 
-![Mass Displacements](displacements.png)
-![Energy Conservation](energy_conservation.png)
+
+
+---
+
+## 20-sim SIDOPS code
+
+```sidops
+parameters
+    // Masses and Spring Stiffnesses
+    real m1 = 15.0 {kg};
+    real m2 = 30.0 {kg};
+    real m3 = 15.0 {kg};
+    real k1 = 50.0 {N/m};
+    real k2 = 100.0 {N/m};
+    real k3 = 50.0 {N/m};
+    real k4 = 20.0 {N/m};
+    real k5 = 70.0 {N/m};
+    real k6 = 10.0 {N/m};
+
+    // Initial Conditions
+    real x1_0 = 0.0 {m};
+    real x2_0 = 0.0 {m};
+    real x3_0 = 0.0 {m};
+    real v1_0 = 0.0 {m/s};
+    real v2_0 = 0.2 {m/s};
+    real v3_0 = 0.0 {m/s};
+
+    // Optional Damping, Gravity, and External Excitation
+    real b1 = 0.0 {N.s/m};
+    real b2 = 0.0 {N.s/m};
+    real b3 = 0.0 {N.s/m};
+    real g = 0.0 {m/s2};
+    real F_ext = 0.0 {N};
+    real freq = 1.0 {Hz};
+
+variables
+    real x1 {m}, x2 {m}, x3 {m};
+    real x1_dot {m/s}, x2_dot {m/s}, x3_dot {m/s};
+    real x1_dot_dot {m/s2}, x2_dot_dot {m/s2}, x3_dot_dot {m/s2};
+    real F_in {N};
+    real T {J}, V {J}, E_total {J};
+
+equations
+    F_in = F_ext * sin(2 * pi * freq * time);
+
+    x1_dot_dot = (1/m1) * (F_in + m1*g - b1*x1_dot - ((k1 + k5 + k6)*x1 - k6*x2 - k5*x3));
+    x2_dot_dot = (1/m2) * (m2*g - b2*x2_dot - ((k2 + k4 + k6)*x2 - k6*x1 - k4*x3));
+    x3_dot_dot = (1/m3) * (m3*g - b3*x3_dot - ((k3 + k4 + k5)*x3 - k4*x2 - k5*x1));
+
+    x1_dot = int(x1_dot_dot, v1_0);
+    x2_dot = int(x2_dot_dot, v2_0);
+    x3_dot = int(x3_dot_dot, v3_0);
+
+    x1 = int(x1_dot, x1_0);
+    x2 = int(x2_dot, x2_0);
+    x3 = int(x3_dot, x3_0);
+
+    T = 0.5 * (m1 * x1_dot^2 + m2 * x2_dot^2 + m3 * x3_dot^2);
+    V = 0.5 * (k1 * x1^2 + k2 * x2^2 + k3 * x3^2 + k4 * (x2 - x3)^2 + k5 * (x1 - x3)^2 + k6 * (x1 - x2)^2);
+    E_total = T + V;
+```
+
+</details>
