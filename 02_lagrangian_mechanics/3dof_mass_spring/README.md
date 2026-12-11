@@ -15,11 +15,11 @@ Analytical derivation and **20-sim** equation-based simulation of a 3-degree-of-
 
 ### Energy Formulations
 * **Kinetic Energy ($T$):**
-  $$T = \frac{1}{2}\left(m_1 \dot{x}_1^2 + m_2 \dot{x}_2^2 + m_3 \dot{x}_3^2\right)$$
+  $$T = \frac{1}{2}\left(m_1 \dot{x}_1^2 + m_2 \dot{x}_2^2 + m_3 \dot{x}_3^2\right)
 * **Potential Energy ($V$):**
-  $$V = \frac{1}{2}\left(k_1 x_1^2 + k_2 x_2^2 + k_3 x_3^2 + k_4(x_2 - x_3)^2 + k_5(x_1 - x_3)^2 + k_6(x_1 - x_2)^2\right)$$
-* **Lagrangian ($L = T - V$):** Applying $\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}_i}\right) - \frac{\partial L}{\partial x_i} = 0$ yields the coupled matrix ODE:
-  $$\begin{bmatrix} m_1 & 0 & 0 \\ 0 & m_2 & 0 \\ 0 & 0 & m_3 \end{bmatrix} \begin{Bmatrix} \ddot{x}_1 \\ \ddot{x}_2 \\ \ddot{x}_3 \end{Bmatrix} + \begin{bmatrix} k_1 + k_5 + k_6 & -k_6 & -k_5 \\ -k_6 & k_2 + k_4 + k_6 & -k_4 \\ -k_5 & -k_4 & k_3 + k_4 + k_5 \end{bmatrix} \begin{Bmatrix} x_1 \\ x_2 \\ x_3 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ 0 \end{Bmatrix}$$
+  V = \frac{1}{2}\left(k_1 x_1^2 + k_2 x_2^2 + k_3 x_3^2 + k_4(x_2 - x_3)^2 + k_5(x_1 - x_3)^2 + k_6(x_1 - x_2)^2\right)
+* **Lagrangian ($L = T - V$):** Applying \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}_i}\right) - \frac{\partial L}{\partial x_i} = 0 yields the coupled matrix ODE:
+  \begin{bmatrix} m_1 & 0 & 0 \\ 0 & m_2 & 0 \\ 0 & 0 & m_3 \end{bmatrix} \begin{Bmatrix} \ddot{x}_1 \\ \ddot{x}_2 \\ \ddot{x}_3 \end{Bmatrix} + \begin{bmatrix} k_1 + k_5 + k_6 & -k_6 & -k_5 \\ -k_6 & k_2 + k_4 + k_6 & -k_4 \\ -k_5 & -k_4 & k_3 + k_4 + k_5 \end{bmatrix} \begin{Bmatrix} x_1 \\ x_2 \\ x_3 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ 0 \end{Bmatrix}
 
 ---
 
